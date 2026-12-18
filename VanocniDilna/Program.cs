@@ -9,46 +9,51 @@ class Program
         Console.WriteLine("Co Ježíšek nadělí?");
         List<string> seznamDarku = new List<string>(10);
         
-        //string novyDarek = Console.ReadLine();
-       // Console.WriteLine(novyDarek);
         bool PridaniDarku = true;
-        //seznamDarku.Add(novyDarek);
         
 
         do
         {
             Console.WriteLine("Napište jaké dárečky si přejete");
-            string novyDarek = Console.ReadLine();
-            Console.WriteLine(novyDarek);
+            //string novyDarek = Console.ReadLine();
             
-            void MetodaPridaniDarku()
-            {
-                for (int i = 0; i < seznamDarku.Count; i++)
-                {
-                    seznamDarku.Add(novyDarek);
-                } 
-            }
+            void MetodaPridaniDarku(string novy)
+             {
+                 string novyDarek = Console.ReadLine();
+                 seznamDarku.Add(novy);
+                 //Console.WriteLine(novyDarek);
+             }
+            
             Console.WriteLine("Chcete pridat vic darku? A/N");
             string odpoved = Console.ReadLine();
             if (odpoved == "A" || odpoved == "a") //pridat i maly pismena -> lepsi podminku
             {
-                MetodaPridaniDarku();
+                MetodaPridaniDarku(novyDarek);
             }
             else if (odpoved == "N" || odpoved == "n")
             {
                 PridaniDarku = false;
-                void VypisDarecku(List<string> seznamDarecku)
+                string VypisDarecku(List<string> seznamDarecku)
                 {
                     Console.WriteLine("Seznam dárečků: ");
+                    int pocet = 0;
+                    foreach (string darek in seznamDarku)
+                    {
+                        Console.WriteLine(pocet + ". " + darek);
+                        pocet++;
+                    }
+                    
+                    /*
                     for (int i = 0; i < seznamDarku.Count; i++)
                     {
                         Console.WriteLine((1+i) + ". " + novyDarek[i]);
                     }
+                    */
+
+                    return VypisDarecku(seznamDarecku);
                 }
-
+                
                 VypisDarecku(seznamDarku);
-
-
             }
             else
             {
