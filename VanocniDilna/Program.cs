@@ -7,25 +7,86 @@ class Program
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
         Console.WriteLine("Co Ježíšek nadělí?");
+        List<string> seznamDarku = new List<string>(10);
+        
+        //string novyDarek = Console.ReadLine();
+       // Console.WriteLine(novyDarek);
         bool PridaniDarku = true;
-        while (PridaniDarku)
+        //seznamDarku.Add(novyDarek);
+        
+
+        do
         {
             Console.WriteLine("Napište jaké dárečky si přejete");
-            string noveDarky = Console.ReadLine();
-            List<string> seznamDarku = new List<string>();
-            for (int i = 0; i < seznamDarku.Count; i++)
+            string novyDarek = Console.ReadLine();
+            Console.WriteLine(novyDarek);
+            
+            void MetodaPridaniDarku()
             {
-                seznamDarku.Add(noveDarky);
-                Console.WriteLine("Pro ukonceni zmacknete ENTER");
-                if (Console.ReadLine() == "")
+                for (int i = 0; i < seznamDarku.Count; i++)
                 {
-                    PridaniDarku = false;
+                    seznamDarku.Add(novyDarek);
+                } 
+            }
+            Console.WriteLine("Chcete pridat vic darku? A/N");
+            string odpoved = Console.ReadLine();
+            if (odpoved == "A" || odpoved == "a") //pridat i maly pismena -> lepsi podminku
+            {
+                MetodaPridaniDarku();
+            }
+            else if (odpoved == "N" || odpoved == "n")
+            {
+                PridaniDarku = false;
+                void VypisDarecku(List<string> seznamDarecku)
+                {
+                    Console.WriteLine("Seznam dárečků: ");
+                    for (int i = 0; i < seznamDarku.Count; i++)
+                    {
+                        Console.WriteLine((1+i) + ". " + novyDarek[i]);
+                    }
                 }
+
+                VypisDarecku(seznamDarku);
+
+
+            }
+            else
+            {
+                Console.WriteLine("Error");
             }
 
-            PridaniDarku = false;
-        }
+        } while (PridaniDarku);
         
+        
+        
+        
+        /*
+        bool PridaniDarku = false;
+        if (PridaniDarku == false)
+        {
+            //Console.WriteLine("Napište jaké dárečky si přejete");
+            // string novyDarek = Console.ReadLine();
+            //List<string> seznamDarku = new List<string>();
+            for (int i = 0; i < seznamDarku.Count; i++)
+            {
+                seznamDarku.Add(novyDarek);
+            }
+            
+            Console.WriteLine("Pro ukonceni zmacknete ENTER");
+            if (Console.ReadLine() == "")
+            {
+                PridaniDarku = true;
+            }
+        }
+        PridaniDarku = true;
+        
+        
+        Console.WriteLine("Seznam dárečků: ");
+        for (int i = 0; i < seznamDarku.Count; i++)
+        {
+            Console.WriteLine((i+1) + ". " + novyDarek);
+        }
+        */
         
        
       
