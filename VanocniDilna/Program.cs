@@ -7,7 +7,7 @@ class Program
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
         Console.WriteLine("Co Ježíšek nadělí?");
-        List<string> seznamDarku = new List<string>(10);
+        List<string> seznamDarku = new List<string>();
         
         bool PridaniDarku = true;
         
@@ -15,20 +15,23 @@ class Program
         do
         {
             Console.WriteLine("Napište jaké dárečky si přejete");
-            //string novyDarek = Console.ReadLine();
+            string novyDarek = Console.ReadLine();
             
             void MetodaPridaniDarku(string novy)
              {
                  string novyDarek = Console.ReadLine();
                  seznamDarku.Add(novy);
-                 //Console.WriteLine(novyDarek);
              }
+            
+            MetodaPridaniDarku(novyDarek);
             
             Console.WriteLine("Chcete pridat vic darku? A/N");
             string odpoved = Console.ReadLine();
-            if (odpoved == "A" || odpoved == "a") //pridat i maly pismena -> lepsi podminku
+            if (odpoved == "A" || odpoved == "a") //napsat lepsi podminku
             {
-                MetodaPridaniDarku(novyDarek);
+                Console.WriteLine("Jaky darek si prejete pridat");
+                string odpovedDarek = Console.ReadLine();
+                MetodaPridaniDarku(odpovedDarek);
             }
             else if (odpoved == "N" || odpoved == "n")
             {
