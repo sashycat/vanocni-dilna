@@ -46,7 +46,7 @@ class Program
                 string hvezdicky = new string('*', 2 * i + 1);
                 Console.WriteLine(mezery + hvezdicky);
             }
-            
+            Console.WriteLine(new string(' ', vyska - 1) + "|");
         }
 
         bool PridaniDarku = true;
