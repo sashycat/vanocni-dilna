@@ -64,6 +64,9 @@ class Program
             {
                 Console.WriteLine("Error");
             }
+            
+            Console.WriteLine("Pro ukonceni stisknete Enter"); 
+            Console.ReadLine();
         }
         
         
