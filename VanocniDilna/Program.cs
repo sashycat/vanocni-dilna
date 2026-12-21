@@ -1,4 +1,6 @@
-﻿namespace VanocniDilna;
+﻿using System.Reflection.Metadata.Ecma335;
+
+namespace VanocniDilna;
 
 class Program
 {
@@ -7,19 +9,31 @@ class Program
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
         Console.WriteLine("Co Ježíšek nadělí?");
-        List<string> seznamDarku = new List<string>();
+        List<Darek> seznamDarku = new List<Darek>();
         
         
         Console.WriteLine("Napište jaké dárečky si přejete");
         string novyDarek = Console.ReadLine();
             
-        void MetodaPridaniDarku(string novy)
+        void MetodaPridaniDarku(string nazev, double cena)
         {
-            string novyDarek = Console.ReadLine();
-            seznamDarku.Add(novy);
+            seznamDarku.Add(new Darek(nazev, cena));
         }
+
+        Console.WriteLine("Napiste cenu pridaneho darku: ");
+        double cenaDarku = double.Parse(Console.ReadLine());
             
-        MetodaPridaniDarku(novyDarek);
+        MetodaPridaniDarku(novyDarek, cenaDarku);
+
+        double MetodaVypocetCeny(List<Darek> seznamDarecku)
+        {
+            double cena = 0;
+            for (int i = 0; i < seznamDarecku.Count; i++)
+            {
+                cena += seznamDarecku[i].CenaDarku;
+            }
+            return  cena;
+        }
 
         bool PridaniDarku = true;
 
@@ -31,29 +45,25 @@ class Program
             if (odpoved == "a") 
             {
                 Console.WriteLine("Jaky darek si prejete pridat");
-                string odpovedDarek = Console.ReadLine();
-                MetodaPridaniDarku(odpovedDarek);
+                string odpovedNazev = Console.ReadLine();
+                Console.WriteLine("Napis cenu pridaneho darku");
+                double odpovedCena = double.Parse(Console.ReadLine());
+                MetodaPridaniDarku(odpovedNazev, odpovedCena);
             }
         
             else if (odpoved == "n")
             {
-                void VypisDarecku(List<string> seznamDarecku)
+                void VypisDarecku(List<Darek> seznamDarecku)
                 {
                     Console.WriteLine("Seznam dárečků: ");
-                    /*
-                    int pocet = 0;
-                    foreach (string darek in seznamDarku)
+                    
+                    for (int i = 0; i < seznamDarecku.Count; i++)
                     {
-                        Console.WriteLine(pocet + ". " + darek);
-                        pocet++;
-                    }
-                    */
-                    for (int i = 0; i < seznamDarku.Count; i++)
-                    {
-                        Console.WriteLine((1+i) + ". " + seznamDarecku[i]);
+                        Console.WriteLine((1+i) + ". " + seznamDarecku[i].NazevDarku + ", cena:" + seznamDarecku[i].CenaDarku);
                     }
 
                     Console.WriteLine("Pocet darku: " + seznamDarecku.Count);
+                    Console.WriteLine("Celkova cena darku: " + MetodaVypocetCeny(seznamDarecku));
                     
                 }
                 
@@ -65,9 +75,9 @@ class Program
                 Console.WriteLine("Error");
             }
             
-            Console.WriteLine("Pro ukonceni stisknete Enter"); 
-            Console.ReadLine();
         }
+        Console.WriteLine("Pro ukonceni stisknete Enter"); 
+        Console.ReadLine();
         
         
         
