@@ -12,7 +12,7 @@ class Program
         List<Darek> seznamDarku = new List<Darek>();
         
         
-        Console.WriteLine("Napište jaké dárečky si přejete");
+        Console.WriteLine("Napište jaky darecek si prejete");
         string novyDarek = Console.ReadLine();
             
         void MetodaPridaniDarku(string nazev, double cena)
@@ -33,6 +33,20 @@ class Program
                 cena += seznamDarecku[i].CenaDarku;
             }
             return  cena;
+        }
+
+        Console.WriteLine("Zadejte vysku stromecku (stromecek se vypise pozdeji)");
+        int odpovedVyska = int.Parse(Console.ReadLine());
+
+        void MetodaVypsaniStromecku(int vyska)
+        {
+            for (int i = 0; i < vyska; i++)
+            {
+                string mezery = new string(' ', vyska - 1 - i);
+                string hvezdicky = new string('*', 2 * i + 1);
+                Console.WriteLine(mezery + hvezdicky);
+            }
+            
         }
 
         bool PridaniDarku = true;
@@ -64,6 +78,7 @@ class Program
 
                     Console.WriteLine("Pocet darku: " + seznamDarecku.Count);
                     Console.WriteLine("Celkova cena darku: " + MetodaVypocetCeny(seznamDarecku));
+                    MetodaVypsaniStromecku(odpovedVyska);
                     
                 }
                 
