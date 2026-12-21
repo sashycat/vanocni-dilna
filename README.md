@@ -1,0 +1,1 @@
+Program se zepta na nazev darku a jeho ceny, nasledne vypise seznam pridanych darku, celkovy pocet darku a celkovou cenu vsech pridanych darku. Take se zepta na vysku stromecku a na konci programu vypise stromecek.
