@@ -52,6 +52,8 @@ class Program
                     {
                         Console.WriteLine((1+i) + ". " + seznamDarecku[i]);
                     }
+
+                    Console.WriteLine("Pocet darku: " + seznamDarecku.Count);
                     
                 }
                 
@@ -63,6 +65,8 @@ class Program
                 Console.WriteLine("Error");
             }
         }
+        
+        
         
     }
 }
